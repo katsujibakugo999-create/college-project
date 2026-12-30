@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX MOTO — Luxury Motorcycle Showroom</title>
+<meta name="description" content="APEX MOTO — a dark-luxury studio for six handpicked motorcycles. Configure, compare, wishlist and book a test ride.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="rail" aria-label="Quick navigation">
+  <button class="rail-btn is-active" type="button" data-rail="showroom" aria-label="Showroom" title="Showroom">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+  </button>
+  <button class="rail-btn" type="button" data-rail="catalog" aria-label="Catalog" title="Catalog">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+  </button>
+  <button class="rail-btn" type="button" data-rail="compare" aria-label="Compare" title="Compare">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16M8 20l-3-3m3 3 3-3M16 20V4m0 0-3 3m3-3 3 3"/></svg>
+  </button>
+  <button class="rail-btn" type="button" data-rail="wishlist" aria-label="Wishlist" title="Wishlist">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+  </button>
+  <button class="rail-btn" type="button" data-rail="cart" aria-label="Cart" title="Cart">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8a2 2 0 0 0 2-1.55L21 7.5H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
+    <span class="rail-badge num is-zero" id="cartCountRail">0</span>
+  </button>
+</aside>
+
+<div class="app">
+  <section class="screen" id="showroom" aria-label="Showroom dashboard">
+    <header class="topbar" id="topbar">
+      <a class="wordmark" href="#showroom" data-nav="showroom">APEX <span>MOTO</span></a>
+      <nav class="topnav" aria-label="Primary">
+        <button class="nav-tab is-active" type="button" data-nav="showroom">Showroom</button>
+        <button class="nav-tab" type="button" data-nav="catalog">Catalog</button>
+        <button class="nav-tab" type="button" data-nav="compare">Compare</button>
+        <button class="nav-tab" type="button" data-nav="sell">Sell</button>
+      </nav>
+      <div class="top-right">
+        <label class="search" aria-label="Search catalog">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="searchInput" type="search" placeholder="Search machines" autocomplete="off" spellcheck="false">
+        </label>
+        <button class="cart-pill" id="cartTrigger" type="button" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8a2 2 0 0 0 2-1.55L21 7.5H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
+          <span>Cart</span>
+          <span class="cart-pill-count num is-zero" id="cartCountTop">0</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="studio">
+        <div class="studio-head swap">
+          <div class="title-block">
+            <h1 id="heroTitle">RE Guerrilla 450</h1>
+            <p id="heroSub">452cc · Liquid-Cooled Roadster</p>
+          </div>
+          <div class="price-block">
+            <div class="price-line"><span class="hero-price num" id="heroPrice">₹2.59L</span><span class="price-unit">/ex-showroom</span></div>
+            <div class="avail-row">
+              <span>Available</span>
+              <span class="avail-switch" role="img" aria-label="Available"><i></i></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage" id="stage">
+          <div class="stage-glow" aria-hidden="true"></div>
+          <div class="bike-frame swap">
+            <img id="heroImg" src="https://images.pexels.com/photos/29235287/pexels-photo-29235287.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="RE Guerrilla 450" draggable="false">
+            <div class="horizon" aria-hidden="true"></div>
+            <button class="stage-arrow prev" id="heroPrev" type="button" aria-label="Previous motorcycle">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+            </button>
+            <button class="stage-arrow next" id="heroNext" type="button" aria-label="Next motorcycle">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+          <div class="stage-foot swap"><span class="stage-count num" id="heroCount">01 / 06</span></div>
+        </div>
+      </div>
+
+      <aside class="config swap" aria-label="Configuration">
+        <div class="config-head"><h2>Configuration</h2><span class="config-meta">MY 2026</span></div>
+        <div>
+          <span class="field-label">Variant</span>
+          <div class="pill-row" id="variantPills">
+            <button class="pill is-active" type="button" data-variant="Analogue">Analogue</button>
+            <button class="pill" type="button" data-variant="Dash">Dash</button>
+            <button class="pill" type="button" data-variant="Flash">Flash</button>
+          </div>
+        </div>
+        <div>
+          <span class="field-label">Colorway</span>
+          <div class="color-row">
+            <div class="dots" id="colorDots">
+              <button class="color-dot is-active" type="button" data-color="Smoke Silver" style="--dot:#2E3138" aria-label="Smoke Silver"></button>
+              <button class="color-dot" type="button" data-color="Playa Black" style="--dot:#15171C" aria-label="Playa Black"></button>
+              <button class="color-dot" type="button" data-color="Brava Blue" style="--dot:#F97A1F" aria-label="Brava Blue"></button>
+            </div>
+            <span class="color-name" id="colorName">Smoke Silver</span>
+          </div>
+        </div>
+        <div class="spec-list">
+          <div class="spec-row"><span>Engine</span><strong class="num" id="specEngine">452 cc</strong></div>
+          <div class="spec-row"><span>Power</span><strong class="num" id="specPower">40 PS</strong></div>
+          <div class="spec-row"><span>Torque</span><strong class="num" id="specTorque">40 Nm</strong></div>
+          <div class="spec-row"><span>Weight</span><strong class="num" id="specWeight">185 kg</strong></div>
+        </div>
+        <div class="config-actions">
+          <button class="btn btn-primary btn-block" id="addToCart" type="button">Add to Cart</button>
+          <button class="btn btn-glass btn-block" id="testRideBtn" type="button">Book Test Ride</button>
+        </div>
+      </aside>
+    </div>
+
+    <section class="bento" aria-label="Performance overview">
+      <article class="bcard swap">
+        <div class="bcard-head"><span class="bcard-label">Performance</span><span class="bcard-meta">Peak output</span></div>
+        <div class="big"><span class="num" id="perfValue">40 PS</span></div>
+        <p class="card-sub-line" id="perfSub">40 Nm · 452 cc</p>
+        <div class="bars">
+          <div class="track"><i id="barPower" style="width:84%"></i></div>
+          <div class="track"><i id="barTorque" style="width:76%"></i></div>
+        </div>
+      </article>
+
+      <article class="bcard swap">
+        <div class="bcard-head"><span class="bcard-label">Efficiency</span><span class="bcard-meta">kmpl</span></div>
+        <div class="big"><span class="num" id="effValue">29.5 kmpl</span></div>
+        <svg class="spark" viewBox="0 0 220 44" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="effFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F97A1F" stop-opacity="0.26"/>
+              <stop offset="100%" stop-color="#F97A1F" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path id="sparkArea" fill="url(#effFill)" d=""/>
+          <path id="sparkLine" fill="none" stroke="#F97A1F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" d=""/>
+          <circle id="sparkDot" r="2" fill="#F97A1F" cx="212" cy="12"/>
+        </svg>
+      </article>
+
+      <article class="bcard swap">
+        <div class="bcard-head"><span class="bcard-label">Chassis</span><span class="bcard-meta">Kerb</span></div>
+        <div class="big"><span class="num" id="chassisWeight">185 kg</span></div>
+        <p class="card-sub-line" id="chassisSeat">Seat height · 780 mm</p>
+        <span class="silver-pill" id="absPill">Dual-Channel ABS</span>
+      </article>
+
+      <article class="bcard swap">
+        <div class="bcard-head"><span class="bcard-label">Monthly EMI</span><span class="bcard-meta" id="emiTenure">36 mo</span></div>
+        <div class="emi-main">
+          <div class="hist" id="emiHist" aria-hidden="true"></div>
+          <div class="emi-value"><span class="num" id="emiValue">₹8.4K</span><small>/mo</small></div>
+        </div>
+        <div class="emi-slider">
+          <input type="range" id="tenureRange" min="12" max="60" step="1" value="36" aria-label="Loan tenure in months">
+          <div class="slider-scale"><span>12 mo</span><span>60 mo</span></div>
+        </div>
+      </article>
+    </section>
+  </section>
+
+  <section class="catalog" id="catalog" aria-label="Catalog">
+    <div class="catalog-inner">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">The Collection</span>
+          <h2>Six machines. One standard.</h2>
+        </div>
+        <div class="catalog-tools">
+          <div class="pill-row" id="filterPills" role="group" aria-label="Filter by category">
+            <button class="pill is-active" type="button" data-filter="All">All</button>
+            <button class="pill" type="button" data-filter="Roadster">Roadster</button>
+            <button class="pill" type="button" data-filter="Naked">Naked</button>
+            <button class="pill" type="button" data-filter="Scrambler">Scrambler</button>
+            <button class="pill" type="button" data-filter="Cafe Racer">Cafe Racer</button>
+          </div>
+          <span class="result-count num" id="resultCount">6 machines</span>
+        </div>
+      </div>
+      <div class="grid" id="catalogGrid"></div>
+      <div class="empty" id="catalogEmpty" hidden>
+        <p>No machines match that search.</p>
+        <button class="btn btn-glass btn-sm" id="resetFilters" type="button">Reset filters</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sell" id="sell" aria-label="Sell your bike">
+    <div class="sell-inner">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Pre-Owned Studio</span>
+          <h2>Sell Your Bike</h2>
+        </div>
+        <p class="sell-lead">List your motorcycle in minutes. Get an instant resale estimate and reach riders browsing APEX MOTO.</p>
+      </div>
+
+      <div class="sell-grid">
+        <form class="sell-form glass" id="sellForm" novalidate>
+          <div class="config-head"><h2>Listing Details</h2><span class="config-meta">Instant listing</span></div>
+          <div class="sell-fields">
+            <div class="field field-wide"><label for="sellName">Bike Name</label><input id="sellName" name="name" type="text" placeholder="e.g. RE Guerrilla 450" maxlength="60" autocomplete="off"></div>
+            <div class="field"><label for="sellCategory">Category</label><select id="sellCategory" name="category"><option value="Roadster">Roadster</option><option value="Naked">Naked</option><option value="Scrambler">Scrambler</option><option value="Cafe Racer">Cafe Racer</option></select></div>
+            <div class="field"><label for="sellYear">Year</label><select id="sellYear" name="year"><option value="2026">2026</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option></select></div>
+            <div class="field"><label for="sellCc">Engine CC</label><input id="sellCc" name="cc" type="number" min="50" max="3000" step="1" placeholder="e.g. 452" inputmode="numeric"></div>
+            <div class="field"><label for="sellKms">KMs Driven</label><input id="sellKms" name="kms" type="number" min="0" step="1" placeholder="e.g. 12000" inputmode="numeric"></div>
+            <div class="field"><label for="sellOwner">Ownership</label><select id="sellOwner" name="owner"><option value="1st Owner">1st Owner</option><option value="2nd Owner">2nd Owner</option><option value="3rd+">3rd+</option></select></div>
+            <div class="field"><label for="sellCondition">Condition</label><select id="sellCondition" name="condition"><option value="Mint">Mint</option><option value="Good" selected>Good</option><option value="Fair">Fair</option></select></div>
+            <div class="field"><label for="sellOriginal">Original Price (₹)</label><input id="sellOriginal" name="original" type="number" min="0" step="500" placeholder="e.g. 259000" inputmode="numeric"></div>
+            <div class="field"><label for="sellExpected">Expected Price (₹)</label><input id="sellExpected" name="expected" type="number" min="0" step="500" placeholder="e.g. 185000" inputmode="numeric"></div>
+            <div class="field"><label for="sellCity">City</label><input id="sellCity" name="city" type="text" placeholder="e.g. Bengaluru" maxlength="40" autocomplete="address-level2"></div>
+            <div class="field field-wide">
+              <label for="sellPhoto">Photo Upload <span class="field-opt">(optional)</span></label>
+              <div class="upload-row">
+                <input id="sellPhoto" name="photo" type="file" accept="image/*">
+                <span class="upload-hint" id="sellPhotoName">Uses catalog photo if left empty</span>
+              </div>
+              <div class="upload-preview" id="sellPhotoPreview" hidden>
+                <img id="sellPhotoPreviewImg" alt="Selected bike preview">
+                <button class="btn btn-glass btn-sm" id="sellPhotoClear" type="button">Remove photo</button>
+              </div>
+            </div>
+          </div>
+          <p class="form-error" id="sellError" role="alert" hidden></p>
+          <div class="sell-actions">
+            <button class="btn btn-primary btn-block" type="submit"><span>List Bike for Sale</span></button>
+          </div>
+          <p class="form-note">Your listing appears instantly in the catalog and is saved on this device.</p>
+        </form>
+
+        <div class="sell-side">
+          <article class="valuation glass" aria-live="polite">
+            <div class="config-head"><h2>Instant Valuation</h2><span class="config-meta">Resale estimate</span></div>
+            <div class="valuation-range num" id="valuationRange">₹—</div>
+            <p class="valuation-note" id="valuationNote">Enter original price, year and kilometres to see an estimated resale range.</p>
+            <div class="valuation-meta">
+              <div class="spec-row"><span>Depreciation applied</span><strong class="num" id="valuationDep">—</strong></div>
+              <div class="spec-row"><span>KMs / owner / condition</span><strong class="num" id="valuationAdj">—</strong></div>
+            </div>
+            <button class="btn btn-glass btn-block" id="useEstimate" type="button"><span>Use Estimate</span></button>
+          </article>
+          <article class="my-listings glass">
+            <div class="config-head"><h2>My Listings</h2><span class="config-meta num" id="listingsCount">0 live</span></div>
+            <div class="my-listings-body" id="myListings"></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© <span id="year" class="num">2026</span> APEX MOTO · Ex-showroom prices, India · Demo studio experience</span>
+    <span class="footer-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <div><span class="eyebrow">Your Garage</span><h2>Cart <span class="count-pill num" id="drawerCount">0</span></h2></div>
+    <button class="icon-btn" id="cartClose" type="button" aria-label="Close cart">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card glass" id="modalCard" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div><span class="eyebrow" id="modalEyebrow">Compare</span><h2 id="modalTitle">Compare machines</h2></div>
+      <button class="icon-btn" id="modalClose" type="button" data-close-modal aria-label="Close dialog">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
